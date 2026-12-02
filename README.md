@@ -17,7 +17,8 @@ brew tap ayourk/hobbycad
 
 | Formula | Version | Description | License |
 |---------|---------|-------------|---------|
-| libslvs | 3.2p1 | SolveSpace constraint solver library, HobbyCAD series (snapshot 2026-09-14) | GPL 3.0 |
+| libslvshc | 3.3hc.2026.12.01 | SolveSpace constraint solver library, HobbyCAD fork (what HobbyCAD uses from 3.3hc on) | GPL 3.0+ |
+| libslvs | 3.2p1 | SolveSpace constraint solver library, HobbyCAD series (snapshot 2026-09-14), superseded by libslvshc | GPL 3.0 |
 | openmesh | 11.0.0 | Half-edge polygon mesh data structure | BSD 3-Clause |
 | lib3mf | 2.5.0p1 | 3D Manufacturing Format I/O, HobbyCAD build-system series | BSD 2-Clause |
 | meshfix | 2.1 | Automatic mesh repair | GPL 3.0+ |
@@ -56,7 +57,7 @@ brew install cmake ninja nlohmann-json pybind11 libpng jpeg-turbo
 # qt@6 only without a prebuilt Qt 6.4.2 (see the note above)
 
 # Phase 1+ — custom libraries from this tap
-brew install ayourk/hobbycad/libslvs
+brew install ayourk/hobbycad/libslvshc
 brew install ayourk/hobbycad/openmesh
 brew install ayourk/hobbycad/lib3mf
 brew install ayourk/hobbycad/meshfix
@@ -80,7 +81,13 @@ export CMAKE_PREFIX_PATH="$(brew --prefix ayourk/hobbycad/opencascade@8.0.1):$(b
 
 ## Source Archives
 
-All custom-library formulas download source tarballs from the
+libslvshc downloads the release tarball of the HobbyCAD fork of SolveSpace
+([ayourk/solvespace](https://github.com/ayourk/solvespace)), the same file
+the Launchpad PPA's slvshc and the vcpkg registry's libslvshc build from.
+It installs beside libslvs: library libslvshc, header `slvshc/slvs.h`,
+pkg-config module `slvshc`.
+
+The other custom-library formulas download source tarballs from the
 [hobbycad-vcpkg](https://github.com/ayourk/hobbycad-vcpkg) release
 assets, the same orig tarballs the Launchpad PPA and the vcpkg registry
 build from. libslvs and opencascade@8.0.1 carry the HobbyCAD patch
